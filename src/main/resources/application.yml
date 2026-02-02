@@ -1,0 +1,42 @@
+spring:
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  application:
+    name: uniciencia-app-certify-peace-save-api
+    version: ${APP_VERSION:develop}
+  datasource:
+    hikari:
+      pool-name: PostgresHikari
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+      max-lifetime: 600000
+  jpa:
+    show-sql: true
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+app:
+  datasource:
+    postgres:
+      host: localhost
+      port: 5432
+      db: postgres
+      username: postgres
+      password: 1234
+
+server:
+  port: ${PORT:8080}
+  servlet:
+    context-path: /api/v1.0/
+
+log-service:
+  url: ${LOG_SERVICE_URL:}
+
+encrypted-spreadsheets: 97,98,99
